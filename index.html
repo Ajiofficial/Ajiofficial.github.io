@@ -343,5 +343,19 @@ section{padding:80px 5%}
 
   </div>
 </section>
+  <script>
+const box = document.getElementById('swipeBox');
+let kanan = true;
+setInterval(()=>{
+  if(!box) return;
+  if(kanan){
+    box.scrollLeft += 160;
+    if(box.scrollLeft + box.clientWidth >= box.scrollWidth - 10) kanan = false;
+  } else {
+    box.scrollLeft -= 160;
+    if(box.scrollLeft <= 0) kanan = true;
+  }
+}, 2500);
+  </script>
 </body>
 </html>
